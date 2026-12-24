@@ -1,10 +1,18 @@
-AMISATOXDEV-OG AntiRAT CLI v2.1 — FICTIONAL SAMPLE
-=================================================
-Candidate: C:\Users\Demo\AppData\Roaming\rnicrosoft\svchost.exe
+AMISATOXDEV-OG AntiRAT v2.2 — illustrative sample only
+
+[HIGH] Process | svchost.exe
+Path: C:\Users\Demo\AppData\Roaming\rnicrosoft\svchost.exe
+Source: PID 4242
 Signature: NotSigned
-SHA256: 0123456789ABCDEF... (illustrative only)
-User action: approved quarantine
-Process: PID 4242 stopped only after exact executable-path match
-Persistence: Run value referencing that exact path removed
-File: moved to %ProgramData%\AmiSatoxDev-AntiRAT\Quarantine
-Status: Quarantined; not permanently erased
+Detail: svchost lookalike or unexpected executable path
+
+[REVIEW] Registry startup | ExampleUpdater
+Path: C:\Users\Demo\AppData\Roaming\rnicrosoft\svchost.exe
+Source: HKCU Run
+Detail: Startup command points to user-writable path
+
+[PROTECTED] Expected Windows svchost
+Path: C:\Windows\System32\svchost.exe
+Action: excluded from suspicious findings
+
+No actual machine was scanned. Example is fictional.

@@ -1,21 +1,15 @@
-# AMISATOXDEV-OG AntiRAT CLI v2.1
+# AMISATOXDEV-OG AntiRAT CLI v2.2
 
-Defensive Windows triage and targeted quarantine utility.
+Audit-first Windows triage utility. Run the BAT and companion PS1 from the same directory; the BAT requests elevation and installs the PS1 under `%ProgramData%\AmiSatoxDev-AntiRAT`.
 
-## Run
-Keep both files in the same folder, then right-click the BAT and choose **Run as administrator**. It will request elevation if needed.
+## v2.2 improvements
+- Checks running `svchost.exe`, `scvhost.exe`, and `svch0st.exe` processes.
+- Audits Run/RunOnce registry startup entries, both Startup folders, scheduled-task actions, and service executable paths.
+- Searches common writable folders for `svchost.exe` outside standard Windows locations.
+- `rnicrosoft` and `client-build` directory names are logged as review-only indicators, not treated as malware.
+- Avoids broad `Microsoft*` filename matching, reducing false positives from legitimate Microsoft/Visual Studio/CapCut files.
+- Requires explicit per-file confirmation before stopping a process by exact executable path and moving that exact file to quarantine.
+- Does not bulk-delete folders, user data, services, tasks, or unrelated startup entries.
 
-## What it does
-- Searches AppData Roaming, LocalAppData, Temp, ProgramData and Downloads for lookalike names such as `svchost.exe`, `scvhost.exe`, `svch0st.exe`, `rnicrosoft`, and `client-build`.
-- Shows exact paths, Authenticode status and SHA-256 before action.
-- Lets you approve each exact candidate individually.
-- Stops only a process whose executable path exactly matches the approved file.
-- Removes Run/RunOnce values and Startup shortcuts/scripts only when they reference that exact file path.
-- Moves approved files to `%ProgramData%\AmiSatoxDev-AntiRAT\Quarantine` instead of permanently deleting them.
-- Can request a Microsoft Defender full scan and offers a restart option.
-
-## Safety limits
-A name is not proof of malware. `Microsoft` and `client-build` can be legitimate names. The tool does not mass-delete folders, wipe user data, disable arbitrary services/tasks, or kill all `svchost.exe` processes. It scans selected user-writable roots; it is not a guarantee that every persistence mechanism or malware file is found. Review each candidate before approving quarantine.
-
-## Sample
-See `SAMPLE-AUDIT.txt` for fictional example output.
+## Important
+A suspicious path or unsigned file is not conclusive proof of malware. Review signatures, file origin, hash, and Defender findings. Scheduled-task/service persistence is reported, not automatically removed. Quarantine is reversible; this tool is not a guarantee of complete malware removal.
