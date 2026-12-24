@@ -1,0 +1,10 @@
+AMISATOXDEV-OG AntiRAT CLI v2.1 — FICTIONAL SAMPLE
+=================================================
+Candidate: C:\Users\Demo\AppData\Roaming\rnicrosoft\svchost.exe
+Signature: NotSigned
+SHA256: 0123456789ABCDEF... (illustrative only)
+User action: approved quarantine
+Process: PID 4242 stopped only after exact executable-path match
+Persistence: Run value referencing that exact path removed
+File: moved to %ProgramData%\AmiSatoxDev-AntiRAT\Quarantine
+Status: Quarantined; not permanently erased
